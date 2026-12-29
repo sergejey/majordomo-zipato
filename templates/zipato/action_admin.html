@@ -7,12 +7,12 @@
 
 <div class="row">
 <div class="col-md-6">
-    <a href="?mode=sync" class="btn btn-default"><i class="glyphicon glyphicon-refresh"></i> Synchronize devices</a>
+    <a href="?mode=sync" class="btn btn-default"><i class="glyphicon glyphicon-refresh"></i> <#LANG_ZIPATO_SYNC_DEVICES#></a>
 </div>
 
 <div class="col-md-6">
 <div>
-    API Status:
+    <#LANG_ZIPATO_API_STATUS#>:
     <b>[#if API_ONLINE="1"#]<span style="color:green">ONLINE</span>[#else#]<span style="color:red">OFFLINE</span>[#endif#]</b>
     [ <a href="#" onClick="$('#api_settings').toggle();return false;"><#LANG_SETUP#></a> ]
 </div>
@@ -29,18 +29,18 @@
             </div>
             <div class="form-group">
                 <label class="control-label"[#if ERR_API_USERNAME#] style="color:red;font-weight:bold"[#endif#]>
-                    API Username:
+                    <#LANG_ZIPATO_API_USERNAME#>:
                 </label>
                 <div class="controls"><input type="text" name="api_username" value="[#API_USERNAME#]" class="form-control"></div>
             </div>
             <div class="form-group">
                 <label class="control-label"[#if ERR_API_PASSWORD#] style="color:red;font-weight:bold"[#endif#]>
-                    API Password:
+                    <#LANG_ZIPATO_API_PASSWORD#>:
                 </label>
                 <div class="controls"><input type="password" name="api_password" value="[#API_PASSWORD#]" class="form-control"></div>
             </div>
             <div class="form-actions">
-                <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_UPDATE#></button>
+                <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_UPDATE#></button>
                 <input type="hidden" name="view_mode" value="update_settings">
                 <input type="hidden" name="mode" value="update">
             </div>

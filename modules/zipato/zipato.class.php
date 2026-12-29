@@ -8,6 +8,7 @@
  */
 //
 //
+include_once(dirname(__FILE__) . '/zipato_text.inc.php');
 class zipato extends module
 {
 
@@ -26,6 +27,16 @@ class zipato extends module
         $this->title = "Zipato";
         $this->module_category = "<#LANG_SECTION_DEVICES#>";
         $this->checkInstalled();
+    }
+
+    /**
+     * Localized module text with English fallback.
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        return zipato_text($key, $default);
     }
 
     /**
@@ -233,7 +244,7 @@ class zipato extends module
         if (!$this->jsessionid) {
             $logged = $this->apiLogin();
             if (!$logged) {
-                echo "Failed to login";
+                echo $this->t('ZIPATO_LOG_FAILED_LOGIN', 'Failed to login');
                 return false;
             }
         }
